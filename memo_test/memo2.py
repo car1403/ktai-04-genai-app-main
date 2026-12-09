@@ -31,6 +31,26 @@ def del_memo():
             database.pop(index-1)
             print("삭제 완료")
             break
+def up_memo():
+    print("수정 진행:")
+    key = input("Input Key:")
+    title = input("Input Title:")
+    content = input("Input Content:")
+    now = datetime.now()
+    now_str = now.strftime("%Y년%m월%d일 시간:%H:%M:%S")
+    update_memo = {
+        "key": key,
+        "title": title,
+        "content": content,
+        "date": now_str
+    }
+    for index, memo in enumerate(database):
+        if memo["key"] == update_memo["key"]:
+            database[index] = update_memo
+            print("수정 완료")
+            break
+
+
 
 def app():
     while True:
@@ -43,6 +63,8 @@ def app():
             all_memo()
        elif cmd == "del":
             del_memo()
+       elif cmd == "up":
+            up_memo()
 
 if __name__ == "__main__":
     app()
