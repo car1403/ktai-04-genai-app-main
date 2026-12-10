@@ -24,6 +24,11 @@ class ItemCreateModel(BaseModel):
     name: str
     price: int
 
+class ItemModifyModel(BaseModel):
+    id: str
+    name: str
+    price: int    
+
 @mserver.get("/item/get/{id}")
 def get(id:str):
     """ Item Id를 입력 하면 Item을 조회 한다. """
@@ -43,8 +48,15 @@ def create(item: ItemCreateModel):
     return item
 
 @mserver.put("/item/modify")
-def modify():
+def modify(item: ItemModifyModel):
     """ Item을 수정 한다. """
+    record[item.id] = {
+        "id": item.id,
+        "name": item.name,
+        "price": item.price
+    }
+    return item
+
 
 @mserver.delete("/item/remove/{id}")
 def remove(id:str):
