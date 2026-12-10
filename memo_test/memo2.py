@@ -54,7 +54,7 @@ def up_memo():
 
 def app():
     while True:
-       cmd = input("Input Command:(q,add,all,del)")
+       cmd = input("Input Command:(q,add,all,del,up)")
        if cmd == "q":
            break
        elif cmd == "add":
