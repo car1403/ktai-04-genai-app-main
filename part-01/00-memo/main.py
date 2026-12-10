@@ -5,6 +5,8 @@ from memo_model import MemoCreateModel
 
 app = FastAPI(title="Memo API Server")
 
+record = dict()
+
 @app.get("/health")
 def health():
     """ Health Check """
@@ -15,7 +17,7 @@ def health():
 def getall():
     """ Memo 데이터 전체 조회 """
     print("Memo 데이터를 가지고 오고 있습니다.......")
-    return {"result": "OK"}
+    return record
 
 @app.get("/memo/get/{id}")
 def get(id:str):
@@ -43,5 +45,6 @@ def create(memo: MemoCreateModel):
     dict_memo["date"] = now_str
 
     print(dict_memo)
+    record[dict_memo["key"]] = dict_memo
 
     return dict_memo
