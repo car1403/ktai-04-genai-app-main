@@ -5,7 +5,7 @@ from memo_model import MemoCreateModel
 
 app = FastAPI(title="Memo API Server")
 
-record = dict()
+record = dict()  # {}
 
 @app.get("/health")
 def health():
@@ -23,13 +23,13 @@ def getall():
 def get(id:str):
     """ Memo 데이터 전체 조회 """
     print(f"{id} 데이터를 가지고 오고 있습니다.......")
-    return {"result": "OK"}
+    return record[id]
 
 @app.delete("/memo/delete/{id}")
 def delete(id:str):
     """ Memo 데이터 삭제 특정 ID """
     print(f"{id} 데이터를 삭제 하고 있습니다.......")
-    return {"result": "OK"}
+    return record.pop(id)
 
 @app.post("/memo/create")
 def create(memo: MemoCreateModel):
@@ -44,7 +44,8 @@ def create(memo: MemoCreateModel):
     dict_memo["key"] = key
     dict_memo["date"] = now_str
 
-    print(dict_memo)
+    print(dict_memo) # {}
+    # {} 
     record[dict_memo["key"]] = dict_memo
 
     return dict_memo
