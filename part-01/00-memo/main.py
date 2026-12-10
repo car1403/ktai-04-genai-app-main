@@ -49,3 +49,9 @@ def create(memo: MemoCreateModel):
     record[dict_memo["key"]] = dict_memo
 
     return dict_memo
+
+
+@app.put("/memo/update")
+def update():
+    """ MEMO 수정 """
+    
