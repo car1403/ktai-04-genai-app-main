@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi import HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI(title="내가 만드는 상담 API")
 
@@ -11,11 +11,11 @@ def health():
 
 
 
-
+# Model
 class ItemInput(BaseModel):
-    name: str
+    name: str = Field(min_length=2, examples=["이름"])
 
-
+# Database
 item = None
 
 

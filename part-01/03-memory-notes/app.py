@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel
 from uuid import UUID, uuid4
 from pydantic import Field
+
 app = FastAPI(title='내가 만드는 상담 API')
 
 @app.get('/health')
@@ -12,6 +13,7 @@ def health():
 class NoteInput(BaseModel):
     title: str = Field(min_length=1, max_length=100)
     content: str = Field(min_length=1, max_length=2000)
+    
 notes = {}
 
 @app.post('/notes', status_code=201)
