@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI
 from memo_model import MemoCreateModel
@@ -51,7 +52,16 @@ def create(memo: MemoCreateModel):
     return dict_memo
 
 
-@app.put("/memo/update")
-def update():
+@app.put("/memo/update/{id}")
+def update(id:str, memo_model:MemoCreateModel):
     """ MEMO 수정 """
     
+    now = datetime.now(timezone(timedelta(hours=9)))
+    now_str = now.strftime("%Y년%m월%d일 시간:%H:%M:%S")
+
+    memo = record[id]
+    memo["title"] = memo_model.title
+    memo["content"] = memo_model.content
+    memo["date"] = now_str
+
+    return memo
