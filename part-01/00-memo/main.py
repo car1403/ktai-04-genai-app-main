@@ -38,7 +38,7 @@ def create(memo: MemoCreateModel):
     print(memo)
     dict_memo = memo.model_dump()
 
-    now = datetime.now()
+    now = datetime.now(timezone(timedelta(hours=9)))
     now_str = now.strftime("%Y년%m월%d일 시간:%H:%M:%S")
     key = now.strftime("%Y%m%d%H%M%S%f")
 
@@ -55,7 +55,6 @@ def create(memo: MemoCreateModel):
 @app.put("/memo/update/{id}")
 def update(id:str, memo_model:MemoCreateModel):
     """ MEMO 수정 """
-    
     now = datetime.now(timezone(timedelta(hours=9)))
     now_str = now.strftime("%Y년%m월%d일 시간:%H:%M:%S")
 
