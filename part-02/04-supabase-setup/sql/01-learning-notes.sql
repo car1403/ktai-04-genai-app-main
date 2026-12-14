@@ -8,3 +8,9 @@ create table if not exists public.learning_notes (
 alter table public.learning_notes enable row level security;
 revoke all on public.learning_notes from anon, authenticated;
 grant select, insert, update, delete on public.learning_notes to service_role;
+
+
+-- Mock Data
+
+insert into public.learning_notes (title, content) values ('제목1','내용1')
+select * from  public.learning_notes

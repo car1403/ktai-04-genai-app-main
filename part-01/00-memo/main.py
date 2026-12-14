@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException
-from memo_model import MemoCreateModel
+from .memo_model import MemoCreateModel
 
 app = FastAPI(title="Memo API Server")
 
