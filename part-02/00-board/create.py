@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 client = get_client()
 
+# UTC(Coordinated Universal Time) 를 기준으로 한국은 +9
 now = datetime.now(timezone(timedelta(hours=9)))
 
 record = {
