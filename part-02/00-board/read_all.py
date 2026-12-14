@@ -3,6 +3,8 @@ from datetime import datetime, timedelta, timezone
 
 client = get_client()
 
+
+# data = [{}]
 result = client.table("board").select("*").order("created_at", desc=True).execute()
 kst = timezone(timedelta(hours=9))
 for board in result.data:
