@@ -1,0 +1,57 @@
+import os
+
+from dotenv import load_dotenv
+from supabase import create_client
+from datetime import datetime, timedelta, timezone
+
+# 상위 과정 폴더에 있는 .env를 읽습니다.
+load_dotenv()
+
+
+class DBError(Exception):
+    pass
+
+
+def get_client():
+    url = os.getenv("SUPABASE_URL", "").strip()
+    key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not url or not key:
+        raise DBError("04의 .env에 Supabase URL과 서버용 키를 입력하세요.")
+    try:
+        return create_client(url, key)
+    except Exception:
+        raise DBError("Supabase 연결 설정을 확인하세요.") from None
+    
+def get_ko_time(str_date):
+    kst = timezone(timedelta(hours=9))
+    iso_date = datetime.fromisoformat(str_date)
+    return iso_date.astimezone(kst).strftime("%Y년%m월%d일 %H:%M:%S")
+
+def get_board(board_id):
+    """  """
+
+def create_board(title, content):
+    ""
+    record = {
+        "title": title,
+        "content": content
+    }
+    # [{}]
+    result = get_client().table("board").insert(record).execute().data
+
+    return result[0]
+
+
+def list_boards():
+    ""
+    # [{}]
+    rows = get_client().table("board").select("*").execute().data
+
+    return rows
+
+def update_board(board_id, title, content):
+    ""
+
+def delete_board(board_id):
+    ""
+

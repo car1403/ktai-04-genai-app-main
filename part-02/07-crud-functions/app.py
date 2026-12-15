@@ -46,7 +46,12 @@ def create():
 
 def list():
     ""
-    for item in list_notes():
+    try:
+        items = list_notes()
+    except:
+        print(" DB 서버 연결 오류.")
+        return
+    for item in items:
         created_at = get_ko_time(item['created_at'])
         print(f" {item['id']}\t{item['title']}\t{item['content']}\t{created_at}")
 
