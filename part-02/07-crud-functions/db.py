@@ -25,7 +25,7 @@ def get_client():
 def get_ko_time(str_date):
     kst = timezone(timedelta(hours=9))
     iso_date = datetime.fromisoformat(str_date)
-    return iso_date.astimezone(kst).strftime("%Y-%m-%d %H:%M:%S")
+    return iso_date.astimezone(kst).strftime("%Y년%m월%d일 %H:%M:%S")
 
 def create_note(title, content):
     record = {"title": title, "content": content}
