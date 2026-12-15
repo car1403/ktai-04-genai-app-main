@@ -13,7 +13,8 @@ record = {
     "rate": 2.3
     }
 result = client.table("item").insert(record).execute()
-print(result) # data = 
+
+print(result) # data = [{}]
 print(result.data) # [{}]
 print(result.data[0]) # {}
 print(result.data[0]['id'])

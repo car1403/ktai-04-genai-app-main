@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-
 from db import get_client
 
 client = get_client()
