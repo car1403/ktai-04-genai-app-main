@@ -12,6 +12,13 @@ def delete():
     ""
 def update():
     ""
+    note_id = input("Input Note Id:")
+    title = input("Input Title:")
+    content = input("Input Content:")
+    updated_note = update_note(note_id, title, content)
+    print(f"{updated_note['id']}가 수정 완료 되었습니다.")
+
+
 def create():
     ""
     title = input("Input Title:")
