@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from supabase import create_client
+from datetime import datetime, timedelta, timezone
 
 # 상위 과정 폴더에 있는 .env를 읽습니다.
 load_dotenv()
@@ -21,6 +22,10 @@ def get_client():
     except Exception:
         raise DBError("Supabase 연결 설정을 확인하세요.") from None
 
+def get_ko_time(str_date):
+    kst = timezone(timedelta(hours=9))
+    iso_date = datetime.fromisoformat(str_date)
+    return iso_date.astimezone(kst).strftime("%Y-%m-%d %H:%M:%S")
 
 def create_note(title, content):
     record = {"title": title, "content": content}
@@ -34,10 +39,12 @@ def create_note(title, content):
 
 
 def list_notes(limit=10):
+
     if type(limit) is not int or not 1 <= limit <= 50:
         raise ValueError("개수는 1~50 사이 정수입니다.")
     try:
         rows = get_client().table("learning_notes").select("*").order("created_at", desc=True).limit(limit).execute().data
+        
     except Exception:
         raise DBError("메모 목록 요청에 실패했습니다.") from None
     return rows or []

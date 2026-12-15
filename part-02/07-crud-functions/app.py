@@ -1,4 +1,4 @@
-from db import get_note, delete_note, update_note,create_note,list_notes
+from db import get_note, delete_note, update_note,create_note,list_notes,get_ko_time
 
 
 
@@ -19,7 +19,8 @@ def create():
 def list():
     ""
     for item in list_notes():
-        print(f" {item['id']}\t{item['title']}\t{item['content']}\t{item['created_at']} ")
+        created_at = get_ko_time(item['created_at'])
+        print(f" {item['id']}\t{item['title']}\t{item['content']}\t{created_at}")
 
 def app():
     while True:
