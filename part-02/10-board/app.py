@@ -3,12 +3,25 @@ from db import *
 
 def get():
     """ """
+    board_id = input("Input Board Id")
+    board = get_board(board_id)
+    print(f"{board['id']}\t{board['title']}\t{board['content']}")
    
 def delete():
     ""
+    board_id = input("Input Board Id")
+    board = delete_board(board_id)
+    print(f"{board['id']}\t삭제 되었습니다.")
+
 
 def update():
     ""
+    board_id = input("Input Board Id")
+    title = input("Input Title")
+    content = input("Input Content")
+    board = update_board(board_id, title, content)
+    print(f"{board['id']}\t수정 되었습니다.")
+
 
 
 def create():
