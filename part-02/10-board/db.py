@@ -36,6 +36,8 @@ def get_date_key():
 
 def get_board(board_id):
     """  """
+    board = get_client().table("board").select("*").eq("id", board_id).execute().data[0]
+    return board
 
 def create_board(title, content):
     ""
@@ -59,7 +61,19 @@ def list_boards():
 
 def update_board(board_id, title, content):
     ""
+    record = {
+        "id": board_id,
+        "title": title,
+        "content": content
+    }
+    board = get_client().table("board").update(record).execute().data[0]
+    return board
+
 
 def delete_board(board_id):
     ""
+    board = get_client().table("board").delete(board_id).execute().data
+
+    return board[0]
+
 
