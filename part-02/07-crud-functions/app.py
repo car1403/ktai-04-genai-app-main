@@ -4,6 +4,9 @@ from db import get_note, delete_note, update_note,create_note,list_notes,get_ko_
 
 def get():
     """  """
+    note_id = input("Input Note Id:")
+    note = get_note(note_id)
+    print(f"{note['id']}\t{note['title']}\t{note['content']}\t{get_ko_time(note['created_at'])}")
 
 def delete():
     ""
