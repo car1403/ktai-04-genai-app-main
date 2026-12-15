@@ -22,7 +22,8 @@ def list():
     ""
     boards = list_boards()
     for b in boards:
-        print(f"{b['id']}\t{b['title']}\t{b['content']}\t{b['created_at']}")
+        ko_time = get_ko_time(b['created_at'])
+        print(f"{b['id']}\t{b['title']}\t{b['content']}\t{ko_time}")
 
 
 def app():

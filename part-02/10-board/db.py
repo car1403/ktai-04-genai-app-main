@@ -27,12 +27,20 @@ def get_ko_time(str_date):
     iso_date = datetime.fromisoformat(str_date)
     return iso_date.astimezone(kst).strftime("%Y년%m월%d일 %H:%M:%S")
 
+def get_date_key():
+    ""
+    kst = timezone(timedelta(hours=9))
+    now = datetime.now(kst)
+    return now.strftime("%Y%m%d%H%M%S%f")
+
+
 def get_board(board_id):
     """  """
 
 def create_board(title, content):
     ""
     record = {
+        "id": get_date_key(),
         "title": title,
         "content": content
     }
