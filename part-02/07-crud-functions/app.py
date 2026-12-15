@@ -3,29 +3,43 @@ from db import get_note, delete_note, update_note,create_note,list_notes
 
 
 def get():
-    ""
+    """  """
+
 def delete():
     ""
 def update():
     ""
 def create():
     ""
+    title = input("Input Title:")
+    content = input("Input Content:")
+    result = create_note(title, content)
+    print(f"{result['title']} 등록 되었습니다.")
+
 def list():
     ""
+    for item in list_notes():
+        print(f" {item['id']}\t{item['title']}\t{item['content']}\t{item['created_at']} ")
 
 def app():
     while True:
+        print("Item CRUD Program")
         cmd = input("input cmd(g,d,u,c,l):")
         if cmd == "g":
             "GET"
+            get()
         elif cmd == "d":
             "DELETE"
+            delete()
         elif cmd == "u":
             "UPDATE"
+            update()
         elif cmd == "c":
             "CREATE"
+            create()
         elif cmd == "l":
             "LIST"
+            list()
 
 
 
