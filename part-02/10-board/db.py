@@ -60,8 +60,10 @@ def create_board(title, content):
 def list_boards():
     ""
     # [{}]
-    rows = get_client().table("board").select("*").execute().data
-
+    try:
+        rows = get_client().table("board").select("*").execute().data
+    except:
+        raise Exception("조회시 오류")
     return rows
 
 def update_board(board_id, title, content):
@@ -80,8 +82,10 @@ def update_board(board_id, title, content):
 
 def delete_board(board_id):
     ""
-    board = get_client().table("board").delete(board_id).execute().data
-
+    try:
+        board = get_client().table("board").delete(board_id).execute().data
+    except:
+        raise Exception("삭제시 오류")
     return board[0]
 
 

@@ -4,13 +4,21 @@ from db import *
 def get():
     """ """
     board_id = input("Input Board Id")
-    board = get_board(board_id)
+    try:
+        board = get_board(board_id)
+    except Exception:
+        print("조회 시 오류")
+        return 
     print(f"{board['id']}\t{board['title']}\t{board['content']}")
    
 def delete():
     ""
     board_id = input("Input Board Id")
-    board = delete_board(board_id)
+    try:
+        board = delete_board(board_id)
+    except Exception:
+        print("삭제 시 오류")
+        return 
     print(f"{board['id']}\t삭제 되었습니다.")
 
 
@@ -32,12 +40,20 @@ def create():
     ""
     title = input("Input Title")
     content = input("Input Content")
-    board = create_board(title, content)
+    try:
+        board = create_board(title, content)
+    except Exception:
+        print("생성 시 오류")
+        return 
     print(f"{board['id']}가 등록 되었습니다.")
 
 def list():
     ""
-    boards = list_boards()
+    try:
+        boards = list_boards()
+    except Exception:
+        print("조회 시 오류")
+        return 
     for b in boards:
         ko_time = get_ko_time(b['created_at'])
         print(f"{b['id']}\t{b['title']}\t{b['content']}\t{ko_time}")
