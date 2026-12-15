@@ -19,7 +19,11 @@ def update():
     board_id = input("Input Board Id")
     title = input("Input Title")
     content = input("Input Content")
-    board = update_board(board_id, title, content)
+    try:
+        board = update_board(board_id, title, content)
+    except Exception:
+        print("수정 시 오류")
+        return 
     print(f"{board['id']}\t수정 되었습니다.")
 
 

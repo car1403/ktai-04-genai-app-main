@@ -36,8 +36,11 @@ def get_date_key():
 
 def get_board(board_id):
     """  """
-    board = get_client().table("board").select("*").eq("id", board_id).execute().data[0]
-    return
+    try:
+        board = get_client().table("board").select("*").eq("id", board_id).execute().data[0]
+    except:
+        raise Exception("조회시 오류")
+    return board
 
 def create_board(title, content):
     ""
@@ -47,8 +50,10 @@ def create_board(title, content):
         "content": content
     }
     # [{}]
-    result = get_client().table("board").insert(record).execute().data
-
+    try:
+        result = get_client().table("board").insert(record).execute().data
+    except:
+        raise Exception(" 입력시 오류")
     return result[0]
 
 
@@ -66,7 +71,10 @@ def update_board(board_id, title, content):
         "title": title,
         "content": content
     }
-    board = get_client().table("board").update(record).execute().data[0]
+    try:
+        board = get_client().table("board").update(record).execute().data[0]
+    except:
+        raise Exception("수정시 오류")
     return board
 
 
