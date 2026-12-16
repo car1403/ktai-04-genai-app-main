@@ -39,7 +39,7 @@ def get_board(board_id):
     try:
         board = get_client().table("board").select("*").eq("id", board_id).execute().data[0]
     except:
-        raise Exception("조회시 오류")
+        raise Exception("ID 조회 문제 발생")
     return board
 
 def create_board(title, content):
@@ -51,10 +51,10 @@ def create_board(title, content):
     }
     # [{}]
     try:
-        result = get_client().table("board").insert(record).execute().data
+        result = get_client().table("board").insert(record).execute().data[0]
     except:
-        raise Exception(" 입력시 오류")
-    return result[0]
+        raise Exception("입력시 문제 발생")
+    return result
 
 
 def list_boards():

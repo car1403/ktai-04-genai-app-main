@@ -6,9 +6,9 @@ def get():
     board_id = input("Input Board Id")
     try:
         board = get_board(board_id)
-    except Exception:
-        print("조회 시 오류")
-        return 
+    except:
+        print("ID 조회가 실패 했습니다.")
+        return
     print(f"{board['id']}\t{board['title']}\t{board['content']}")
    
 def delete():
