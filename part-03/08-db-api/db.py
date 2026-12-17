@@ -27,9 +27,8 @@ def create_note(title, content):
     try:
         rows = get_client().table("learning_notes").insert(record).execute().data
     except Exception:
-        raise DBError("메모 생성 요청에 실패했습니다.") from None
-    if not rows:
-        raise DBError("생성된 메모를 확인하지 못했습니다.")
+        raise Exception("메모 생성 요청에 실패했습니다.") 
+
     return rows[0]
 
 
@@ -39,7 +38,7 @@ def list_notes(limit=10):
     try:
         rows = get_client().table("learning_notes").select("*").order("created_at", desc=True).limit(limit).execute().data
     except Exception:
-        raise DBError("메모 목록 요청에 실패했습니다.") from None
+        raise Exception("메모 목록 요청에 실패했습니다.") from None
     return rows or []
 
 
@@ -47,9 +46,8 @@ def get_note(note_id):
     try:
         rows = get_client().table("learning_notes").select("*").eq("id", str(note_id)).limit(1).execute().data
     except Exception:
-        raise DBError("메모 조회 요청에 실패했습니다.") from None
-    if not rows:
-        raise LookupError("메모가 없습니다.")
+        raise Exception("메모 조회 요청에 실패했습니다.")
+  
     return rows[0]
 
 
@@ -58,9 +56,8 @@ def update_note(note_id, title, content):
     try:
         rows = get_client().table("learning_notes").update(record).eq("id", str(note_id)).execute().data
     except Exception:
-        raise DBError("메모 수정 요청에 실패했습니다.") from None
-    if not rows:
-        raise LookupError("수정할 메모가 없습니다.")
+        raise Exception("메모 수정 요청에 실패했습니다.") 
+
     return rows[0]
 
 
@@ -68,7 +65,6 @@ def delete_note(note_id):
     try:
         rows = get_client().table("learning_notes").delete().eq("id", str(note_id)).execute().data
     except Exception:
-        raise DBError("메모 삭제 요청에 실패했습니다.") from None
-    if not rows:
-        raise LookupError("삭제할 메모가 없습니다.")
+        raise Exception("메모 삭제 요청에 실패했습니다.") 
+
     return {"deleted": True, "id": str(note_id)}

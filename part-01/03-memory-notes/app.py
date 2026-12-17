@@ -10,6 +10,7 @@ app = FastAPI(title='내가 만드는 상담 API')
 def health():
     return {'status': 'ok'}
 
+# Model 
 class NoteInput(BaseModel):
     title: str = Field(min_length=1, max_length=100)
     content: str = Field(min_length=1, max_length=2000)
