@@ -37,8 +37,11 @@ def ask_llm(prompt, provider="openai"):
                 if getattr(reason, "name", str(reason)) == "MAX_TOKENS":
                     raise RuntimeError("모델 응답이 출력 한도에서 중단됐습니다.")
             answer = response.text
-    elif provider in ("qwen", "kt"):
-        models = {"qwen": "qwen2.5:0.5b", "kt": "hf.co/mykor/Midm-2.0-Mini-Instruct-gguf:Q4_K_M"}
+    elif provider in ("qwen", "kt", "lg"):
+        models = {"qwen": "qwen2.5:0.5b", 
+                  "kt": "hf.co/mykor/Midm-2.0-Mini-Instruct-gguf:Q4_K_M",
+                  "lg": "hf.co/LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF:Q4_K_M",
+                  }
         model = models[provider]
         port = os.getenv("OLLAMA_PORT", "11434").strip()
         if not port.isascii() or not port.isdecimal() or not 1 <= int(port) <= 65535:
