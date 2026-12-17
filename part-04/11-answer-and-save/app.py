@@ -3,13 +3,13 @@ from fastapi import HTTPException
 from pydantic import BaseModel
 from uuid import UUID
 from pydantic import Field, ConfigDict, field_validator
-import db
+import api.db as db
 from fastapi import Query
 from fastapi.responses import JSONResponse
 from typing import Literal
 from pydantic import StrictBool
-from llm import ask_llm
-import chat_store
+from api.llm import ask_llm
+import api.chat_store as chat_store
 app = FastAPI(title='내가 만드는 상담 API')
 
 @app.get('/health')
