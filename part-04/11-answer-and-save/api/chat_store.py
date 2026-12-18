@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from db import DBError, get_client
+from api.db import DBError, get_client
 
 
 def make_record(question, answer, category, provider, model, evidence=""):

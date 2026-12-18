@@ -28,7 +28,7 @@ class QuestionInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     question: str = Field(min_length=1, max_length=500)
     category: Literal['요금', '배송', '계정'] = '요금'
-    provider: Literal['openai', 'gemini', 'qwen', 'kt'] = 'openai'
+    provider: Literal['openai', 'gemini', 'qwen', 'kt', 'lg'] = 'openai'
     evidence: str = Field(default='', max_length=4000)
     save: StrictBool = False
 

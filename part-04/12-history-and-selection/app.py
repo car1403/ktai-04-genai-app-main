@@ -10,6 +10,7 @@ from typing import Literal
 from pydantic import StrictBool
 from llm import ask_llm
 import chat_store
+
 app = FastAPI(title='내가 만드는 상담 API')
 
 @app.get('/health')
@@ -28,7 +29,7 @@ class QuestionInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     question: str = Field(min_length=1, max_length=500)
     category: Literal['요금', '배송', '계정'] = '요금'
-    provider: Literal['openai', 'gemini', 'qwen', 'kt'] = 'openai'
+    provider: Literal['openai', 'gemini', 'qwen', 'kt', 'lg'] = 'openai'
     evidence: str = Field(default='', max_length=4000)
     save: StrictBool = False
 
@@ -42,7 +43,9 @@ class QuestionInput(BaseModel):
 
 @app.post('/api/answer')
 def answer_question(request: QuestionInput):
-    prompt = f'한국어로 짧게 답하세요.\n유형: {request.category}\n현재 자료: {request.evidence}\n질문: {request.question}'
+    history = chat_store.list_chats(10)
+
+    prompt = f'한국어로 짧게 답하세요.\n유형: {request.category}\n현재 자료: {request.evidence}\n질문: {request.question}\n 히스토리:{history}'
     try:
         result = ask_llm(prompt, request.provider)
     except Exception:
